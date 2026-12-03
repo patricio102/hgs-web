@@ -282,8 +282,8 @@ def page(L):
   <div class="hero-media" aria-hidden="true">
     <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
       poster="{pre}assets/img/hgs-hero-poster.jpg"
-      data-src-large="{pre}assets/video/hgs-hero.mp4" data-src-small="{pre}assets/video/hgs-hero-720.mp4"
-      data-poster-small="{pre}assets/img/hgs-hero-poster-720.jpg">
+      data-src-large="{pre}assets/video/hgs-hero.mp4" data-src-small="{pre}assets/video/hgs-hero-movil.mp4"
+      data-poster-small="{pre}assets/img/hgs-hero-poster-movil.jpg">
       <noscript></noscript>
     </video>
   </div>
