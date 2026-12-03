@@ -325,3 +325,19 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (min-width: 860px) { .mv { grid-template-columns: 1fr 1fr; gap: 72px; } }
 .mv > div { display: grid; gap: 14px; align-content: start; }
 .mv-text { font-family: var(--f-display); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.45; color: var(--ink); }
+
+/* Hero con video de fondo (prueba 03-dic-2026) */
+.hero-video { position: relative; overflow: hidden; color: #fff; min-height: min(88vh, 820px); display: flex; align-items: flex-end; background: #0b1f2a; }
+.hero-video .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.hero-video::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(4,22,32,.82) 0%, rgba(4,22,32,.55) 45%, rgba(4,22,32,.12) 100%); }
+.hero-video .wrap { position: relative; z-index: 2; width: 100%; }
+.hero-video .hero-grid { grid-template-columns: 1fr; }
+.hero-video h1, .hero-video .eyebrow, .hero-video .lead { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.hero-video .lead { max-width: 34em; opacity: .95; }
+.hero-video .cta-note, .hero-video .cta-group p { color: rgba(255,255,255,.85); }
+.hero-video h1 em { color: #7fd3f5; }
+@media (max-width: 700px) {
+  .hero-video { min-height: 92vh; }
+  .hero-video::after { background: linear-gradient(0deg, rgba(4,22,32,.88) 0%, rgba(4,22,32,.55) 50%, rgba(4,22,32,.15) 100%); }
+}

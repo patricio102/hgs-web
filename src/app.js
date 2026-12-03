@@ -49,4 +49,16 @@
       t.focus();
     });
   }
+
+  // Video de fondo del hero: carga solo la versión que corresponde (corte 700 px) y respeta reducir movimiento.
+  var hv = document.querySelector('.hero-bg');
+  if (hv) {
+    var tall = window.matchMedia('(max-width: 700px)').matches;
+    if (tall && hv.dataset.posterTall) hv.poster = hv.dataset.posterTall;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      hv.src = tall ? hv.dataset.srcTall : hv.dataset.srcWide;
+      var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+  }
 })();

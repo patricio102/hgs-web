@@ -228,15 +228,19 @@ def path_list(lang):
 
 def page_home(lang):
     es = lang == "es"
+    pre_img = "" if es else "../"
     return f'''
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero hero-video">
+  <video class="hero-bg" muted loop playsinline preload="none" poster="{pre_img}img/video/hgs-hero-poster-16x9.jpg"
+    data-src-wide="{pre_img}img/video/hgs-hero-16x9.mp4" data-src-tall="{pre_img}img/video/hgs-hero-9x16.mp4"
+    data-poster-tall="{pre_img}img/video/hgs-hero-poster-9x16.jpg" aria-hidden="true"></video>
+  <div class="wrap hero-grid">
   <div>
     <p class="eyebrow">Hardware Global Sourcing</p>
     <h1>{"Especialistas en ferretería y construcción" if es else "Hardware &amp; construction specialists"}</h1>
     <p class="lead">{"Desarrollamos marcas propias desde China para cadenas, distribuidores y ferreterías latinoamericanas." if es else "We develop private-label brands from China for retail chains, distributors and hardware stores across Latin America."}</p>
     {cta(lang)}
   </div>
-  {photo(lang, "feria-canton", "tall")}
 </div></section>
 
 <section class="section rule" aria-labelledby="trust"><div class="wrap">
