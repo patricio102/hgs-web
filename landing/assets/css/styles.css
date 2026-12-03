@@ -177,7 +177,11 @@ p { margin: 0; }
 .sec-head { display: grid; gap: 4px; margin-bottom: clamp(40px, 6vw, 72px); max-width: 46em; }
 .grid-2 { display: grid; gap: 16px; }
 @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; gap: 20px; } }
-.block { border: 1px solid var(--hgs-mist); border-radius: var(--r-lg); padding: clamp(28px, 4vw, 44px); background: var(--hgs-paper); }
+.block { border: 1px solid var(--hgs-mist); border-radius: var(--r-lg); background: var(--hgs-paper); overflow: hidden; display: flex; flex-direction: column; }
+.block-body { padding: clamp(28px, 4vw, 44px); }
+.block-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--hgs-mist); }
+.block-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.2s var(--ease-out); will-change: transform; }
+@media (hover: hover) { .block:hover .block-media img { transform: scale(1.13); } }
 .block .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #fff; border: 1px solid var(--hgs-mist); margin-bottom: 26px; }
 .block .ic svg { width: 28px; height: 28px; }
 .block p { color: var(--hgs-muted); margin-top: 12px; }
@@ -272,15 +276,38 @@ form { display: grid; gap: 16px; }
 @media (min-width: 1024px) { .foot .top { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } }
 
 /* ---------- movimiento (solo si hay JS y no hay reduce) ---------- */
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease-soft), transform .9s var(--ease-out); }
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease-soft), transform 1.3s var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms); }
 .js .reveal.in { opacity: 1; transform: none; }
+/* Lo que hacemos: la foto se descubre de abajo hacia arriba y se acerca despacio; luego el texto entra línea a línea. */
+.js .block.reveal .block-media { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms + 150ms); }
+.js .block.reveal .block-media img { transform: scale(1.25); transition: transform 2.4s var(--ease-out); transition-delay: inherit; }
+.js .block.reveal.in .block-media { clip-path: inset(0 0 0 0); }
+.js .block.reveal.in .block-media img { transform: scale(1.08); }
+.js .block.reveal .block-body > *, .js .block.reveal li { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease-soft), transform 1s var(--ease-out); }
+.js .block.reveal.in .block-body > *, .js .block.reveal.in li { opacity: 1; transform: none; }
+.js .block.reveal.in .ic { transition-delay: calc(var(--i, 0) * 120ms + 550ms); }
+.js .block.reveal.in h3 { transition-delay: calc(var(--i, 0) * 120ms + 650ms); }
+.js .block.reveal.in .block-body > p { transition-delay: calc(var(--i, 0) * 120ms + 750ms); }
+.js .block.reveal.in ul { transition-delay: calc(var(--i, 0) * 120ms + 820ms); }
+.js .block.reveal.in li:nth-child(1) { transition-delay: calc(var(--i, 0) * 120ms + 900ms); }
+.js .block.reveal.in li:nth-child(2) { transition-delay: calc(var(--i, 0) * 120ms + 980ms); }
+.js .block.reveal.in li:nth-child(3) { transition-delay: calc(var(--i, 0) * 120ms + 1060ms); }
+.js .block.reveal.in li:nth-child(4) { transition-delay: calc(var(--i, 0) * 120ms + 1140ms); }
+/* Una vez visible, la foto vuelve a responder rápido al mouse. */
+.js .block.reveal.done .block-media img { transition: transform 1.2s var(--ease-out); transition-delay: 0s; }
+@media (hover: hover) { .js .block.reveal.done:hover .block-media img { transform: scale(1.13); } }
+.js .chip.reveal { transform: translateY(16px) scale(.97); }
+.js .chip.reveal.in { transform: none; }
+.js .chip.reveal { transition-delay: calc(var(--i, 0) * 70ms); }
 /* Las superficies de vidrio se revelan con clip-path (nunca opacity/transform). */
 .js.intro .pill-group, .js.intro .gcard, .js.intro .btn-glass { clip-path: inset(0 100% 0 0 round 999px); }
 .js.intro .gcard { clip-path: inset(0 100% 0 0 round 16px); }
 .js.intro .hero h1 .line > span { transform: translateY(110%); }
 .js.intro .hero .sub, .js.intro .hero .btn-primary { opacity: 0; transform: translateY(10px); }
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal, .js .block.reveal .block-body > *, .js .block.reveal li { opacity: 1; transform: none; transition: none; }
+  .js .block.reveal .block-media { clip-path: none; transition: none; }
+  .js .block.reveal .block-media img { transform: scale(1.08); transition: none; translate: none !important; }
   .js.intro .pill-group, .js.intro .gcard, .js.intro .btn-glass { clip-path: none; }
   .js.intro .hero h1 .line > span, .js.intro .hero .sub, .js.intro .hero .btn-primary { opacity: 1; transform: none; }
   .scroll-cue::after { animation: none; }

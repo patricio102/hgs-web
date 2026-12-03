@@ -182,6 +182,12 @@ def field(fid, label, kind="input", required=False, typ="text", options=None, au
     err = f'<p class="err" id="{fid}-err" role="alert"></p>' if required else ""
     return f'<div class="field"><label for="{fid}">{label}{star}</label>{ctl}{err}</div>'
 
+BLOCK_IMG = ["marcas-propias", "desarrollo-productos", "calidad", "logistica"]
+BLOCK_ALT = {
+  "es": ["Escalas de marca propia en exhibición", "Revisión de una muestra de empaque", "Visita a fábrica durante la producción", "Contenedor cargado, listo para el embarque"],
+  "en": ["Private-label ladders on display", "Reviewing a packaging sample", "Factory visit during production", "Loaded container ready for shipment"],
+}
+
 def page(L):
     t = T[L]; pre = t["pre"]; es = L == "es"
     other_lang = "en" if es else "es"
@@ -192,13 +198,15 @@ def page(L):
     navlinks = "".join(f'<a href="#{k}">{v}</a>' for k, v in t["nav"])
     cards = "".join(f'<div class="gcard"><div class="v">{ph(v)}</div><div class="t">{ph(x)}</div></div>' for v, x in t["cards"])
     blocks = "".join(
-        f'<article class="block reveal"><div class="ic">{svg(IC[ic])}</div><h3>{h}</h3><p>{p}</p>'
-        f'<ul>{"".join(f"<li>{li}</li>" for li in items)}</ul></article>' for ic, h, p, items in t["blocks"])
-    chips = "".join(f'<li class="chip">{svg(IC[ic])}<span>{n}</span></li>' for ic, n in t["cats"])
-    figs = "".join(f'<div class="fig reveal"><div class="v"{count_attr(v)}>{ph(v)}</div><div class="t">{ph(x)}</div></div>' for v, x in t["figs"])
-    steps = "".join(f'<li class="step reveal"><span class="n">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t["steps"], 1))
-    team = "".join(f'<article class="person reveal"><div class="avatar" aria-hidden="true">{ini}</div>'
-                   f'<div><h3>{n}</h3><p class="role">{r}</p></div><p>{d}</p></article>' for ini, n, r, d in t["team"])
+        f'<article class="block reveal" style="--i:{k % 2}">'
+        f'<figure class="block-media"><img src="{pre}assets/img/servicios/{BLOCK_IMG[k]}.webp" alt="{BLOCK_ALT[L][k]}" width="960" height="720" loading="lazy" decoding="async"></figure>'
+        f'<div class="block-body"><div class="ic">{svg(IC[ic])}</div><h3>{h}</h3><p>{p}</p>'
+        f'<ul>{"".join(f"<li>{li}</li>" for li in items)}</ul></div></article>' for k, (ic, h, p, items) in enumerate(t["blocks"]))
+    chips = "".join(f'<li class="chip reveal" style="--i:{k}">{svg(IC[ic])}<span>{n}</span></li>' for k, (ic, n) in enumerate(t["cats"]))
+    figs = "".join(f'<div class="fig reveal" style="--i:{k}"><div class="v"{count_attr(v)}>{ph(v)}</div><div class="t">{ph(x)}</div></div>' for k, (v, x) in enumerate(t["figs"]))
+    steps = "".join(f'<li class="step reveal" style="--i:{i - 1}"><span class="n">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t["steps"], 1))
+    team = "".join(f'<article class="person reveal" style="--i:{k}"><div class="avatar" aria-hidden="true">{ini}</div>'
+                   f'<div><h3>{n}</h3><p class="role">{r}</p></div><p>{d}</p></article>' for k, (ini, n, r, d) in enumerate(t["team"]))
     f = t["f"]
     cat_opts = [n for _, n in t["cats"]] + [f["other_cat"]]
     form = f'''
@@ -321,7 +329,7 @@ def page(L):
 <section class="section cats" id="cats" aria-labelledby="cats-h">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">{t["cats_eb"]}</p><h2 id="cats-h">{t["cats_h"]}</h2><p class="lead" style="margin-top:18px">{t["cats_p"]}</p></div>
-    <ul class="chips reveal" style="list-style:none;margin:0;padding:0">{chips}</ul>
+    <ul class="chips" style="list-style:none;margin:0;padding:0">{chips}</ul>
   </div>
 </section>
 

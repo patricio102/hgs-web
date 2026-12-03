@@ -87,7 +87,12 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   } else {
     var ro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('in'); ro.unobserve(el);
+        if (el.classList.contains('block')) setTimeout(function () { el.classList.add('done'); }, 2800);
+      });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(function (el) { ro.observe(el); });
   }
@@ -118,6 +123,7 @@
   var desktop = window.matchMedia('(min-width: 1024px)');
   var media = document.querySelector('.hero-media');
   var ticking = false;
+  var pics = Array.prototype.slice.call(document.querySelectorAll('.block-media img'));
   function onScroll() {
     ticking = false;
     var vh = window.innerHeight;
@@ -125,6 +131,14 @@
       var r = steps.getBoundingClientRect();
       var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
       track.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+    }
+    if (pics.length && !reduce) {
+      pics.forEach(function (img) {
+        var b = img.parentNode.getBoundingClientRect();
+        if (b.bottom < 0 || b.top > vh) return;
+        var k = ((b.top + b.height / 2) - vh / 2) / vh; // -1..1 aprox.
+        img.style.translate = '0 ' + (k * -10).toFixed(1) + 'px';
+      });
     }
     if (media && desktop.matches && !reduce) {
       var y = Math.min(window.scrollY, vh);
