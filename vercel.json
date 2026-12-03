@@ -1,6 +1,6 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "python3 _build.py public site",
+  "buildCommand": "python3 _build.py public site && cp -r landing public/landing",
   "outputDirectory": "public"
 }

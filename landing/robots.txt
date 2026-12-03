@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: [[URL_SITIO]]/sitemap.xml
