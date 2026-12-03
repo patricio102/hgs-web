@@ -356,7 +356,7 @@ def page(L):
 <footer class="foot">
   <div class="wrap">
     <div class="top">
-      <div style="display:grid;gap:22px"><img src="{pre}assets/img/logo-hgs-white.svg" alt="HGS – Hardware Global Sourcing" width="124" height="64"><p class="line">{t["foot_line"]}</p></div>
+      <div style="display:grid;gap:22px"><img src="{pre}assets/img/logo-hgs-white.svg" alt="HGS – Hardware Global Sourcing" width="155" height="80"><p class="line">{t["foot_line"]}</p></div>
       <div class="meta">
         <p>{t["foot_loc"]}</p>
         <p>{ph(MAIL)} · LinkedIn: {ph(LINKEDIN)}</p>
