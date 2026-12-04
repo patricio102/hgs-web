@@ -184,8 +184,8 @@ def field(fid, label, kind="input", required=False, typ="text", options=None, au
 
 BLOCK_IMG = ["marcas-propias", "desarrollo-productos", "calidad", "logistica"]
 BLOCK_ALT = {
-  "es": ["Escalas de marca propia en exhibición", "Revisión de una muestra de empaque", "Visita a fábrica durante la producción", "Contenedor cargado, listo para el embarque"],
-  "en": ["Private-label ladders on display", "Reviewing a packaging sample", "Factory visit during production", "Loaded container ready for shipment"],
+  "es": ["Dibujo en pizarra: boceto de una caja que se convierte en el empaque terminado de una marca propia", "Dibujo en pizarra: plano de una bisagra con medidas, una idea y una fábrica", "Dibujo en pizarra: engranaje y tuerca bajo una lupa, con pie de metro y lista de control", "Dibujo en pizarra: buque con contenedores, ruta sobre el globo y documento timbrado"],
+  "en": ["Chalkboard drawing: a box sketch turning into finished private-label packaging", "Chalkboard drawing: a hinge blueprint with dimensions, an idea and a factory", "Chalkboard drawing: a gear and nut under a magnifying glass, with a caliper and checklist", "Chalkboard drawing: a container ship, a route over the globe and a stamped document"],
 }
 
 def page(L):
@@ -199,7 +199,7 @@ def page(L):
     cards = "".join(f'<div class="gcard"><div class="v">{ph(v)}</div><div class="t">{ph(x)}</div></div>' for v, x in t["cards"])
     blocks = "".join(
         f'<article class="block reveal" style="--i:{k % 2}">'
-        f'<figure class="block-media"><img src="{pre}assets/img/servicios/{BLOCK_IMG[k]}.webp" alt="{BLOCK_ALT[L][k]}" width="960" height="720" loading="lazy" decoding="async"></figure>'
+        f'<figure class="block-media"><img src="{pre}assets/img/servicios/{BLOCK_IMG[k]}.webp" alt="{BLOCK_ALT[L][k]}" width="1280" height="800" loading="lazy" decoding="async"></figure>'
         f'<div class="block-body"><div class="ic">{svg(IC[ic])}</div><h3>{h}</h3><p>{p}</p>'
         f'<ul>{"".join(f"<li>{li}</li>" for li in items)}</ul></div></article>' for k, (ic, h, p, items) in enumerate(t["blocks"]))
     chips = "".join(f'<li class="chip reveal" style="--i:{k}">{svg(IC[ic])}<span>{n}</span></li>' for k, (ic, n) in enumerate(t["cats"]))
