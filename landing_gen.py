@@ -3,10 +3,9 @@
 import html, os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "landing")
-URL = "[[URL_SITIO]]"
-MAIL = "[[MAIL_CONTACTO]]"
-LINKEDIN = "[[LINKEDIN_HGS]]"
-FORMSPREE = "[[FORMSPREE_ENDPOINT]]"
+URL = "https://hgs.cl"
+MAIL = "patricio@hgs.cl"
+FORMSPREE = "https://formsubmit.co/ajax/patricio@hgs.cl"
 
 def ph(s):
     """Envuelve los marcadores [[...]] en un <span class="ph"> para que se vean."""
@@ -52,7 +51,7 @@ T = {
   "h1": ["Tu marca propia,", "desarrollada en Asia."],
   "sub": "Ferretería, herrajes y materiales de construcción para cadenas, distribuidores y ferreterías de Latinoamérica. De la idea al contenedor, con equipo en Santiago y en Shanghái.",
   "cta2": "Ver lo que hacemos",
-  "cards": [("20+", "Años de experiencia del equipo"), ("Santiago · Shanghái", "Equipo en ambos extremos"), ("[[CIFRA_1_VALOR]]", "[[CIFRA_1_TEXTO]]")],
+  "cards": [("20+", "Años de experiencia del equipo"), ("Santiago · Shanghái", "Equipo en ambos extremos"), ("Decenas", "De fábricas aprobadas")],
   "prob_eb": "Por qué HGS",
   "prob_h": "Comprar en China es fácil. Que llegue exactamente lo que pediste, no tanto.",
   "prob_p": "Especificaciones que se interpretan distinto, muestras que no se parecen a la producción, empaques que no cumplen lo acordado. Nosotros estamos en ambos extremos para que tu marca llegue como la diseñaste.",
@@ -72,8 +71,8 @@ T = {
   "cats": [("lock", "Cerraduras y herrajes"), ("slide", "Herrajes para muebles (correderas y bisagras)"), ("handle", "Manillas y tiradores"),
            ("ladder", "Escalas"), ("roof", "Techumbre y revestimientos"), ("membrane", "Membranas"), ("wire", "Alambres y mallas"),
            ("screw", "Fijaciones"), ("wheel", "Ruedas"), ("bag", "Sacos y embalajes")],
-  "figs": [("20+", "Años de experiencia del equipo"), ("[[CIFRA_2_VALOR]]", "[[CIFRA_2_TEXTO]]"),
-           ("[[CIFRA_3_VALOR]]", "[[CIFRA_3_TEXTO]]"), ("[[CIFRA_4_VALOR]]", "[[CIFRA_4_TEXTO]]")],
+  "figs": [("20+", "Años de experiencia del equipo"), ("Decenas", "De fábricas aprobadas"),
+           ("Santiago · Shanghái", "Equipo en ambos extremos")],
   "figs_label": "Cifras",
   "how_eb": "Cómo trabajamos", "how_h": "De la idea al contenedor, en seis pasos.",
   "steps": [("Brief", "Entendemos tu categoría, tu cliente final y tu meta comercial."),
@@ -109,7 +108,7 @@ T = {
   "h1": ["Your private label,", "developed in Asia."],
   "sub": "Hardware, fittings and building materials for retail chains, distributors and hardware stores across Latin America. From idea to container, with teams in Santiago and Shanghai.",
   "cta2": "See what we do",
-  "cards": [("20+", "Years of team experience"), ("Santiago · Shanghai", "A team at both ends"), ("[[CIFRA_1_VALOR]]", "[[CIFRA_1_TEXT_EN]]")],
+  "cards": [("20+", "Years of team experience"), ("Santiago · Shanghai", "A team at both ends"), ("Dozens", "Of approved factories")],
   "prob_eb": "Why HGS",
   "prob_h": "Buying in China is easy. Getting exactly what you ordered is not.",
   "prob_p": "Specs read differently, samples that don't match production, packaging that misses what was agreed. We're on both ends so your brand arrives the way you designed it.",
@@ -129,8 +128,8 @@ T = {
   "cats": [("lock", "Locks and hardware"), ("slide", "Furniture fittings (drawer slides and hinges)"), ("handle", "Handles and pulls"),
            ("ladder", "Ladders"), ("roof", "Roofing and siding"), ("membrane", "Membranes"), ("wire", "Wire and mesh"),
            ("screw", "Fixings"), ("wheel", "Wheels"), ("bag", "Bags and packaging")],
-  "figs": [("20+", "Years of team experience"), ("[[CIFRA_2_VALOR]]", "[[CIFRA_2_TEXT_EN]]"),
-           ("[[CIFRA_3_VALOR]]", "[[CIFRA_3_TEXT_EN]]"), ("[[CIFRA_4_VALOR]]", "[[CIFRA_4_TEXT_EN]]")],
+  "figs": [("20+", "Years of team experience"), ("Dozens", "Of approved factories"),
+           ("Santiago · Shanghai", "A team at both ends")],
   "figs_label": "Figures",
   "how_eb": "How we work", "how_h": "From idea to container, in six steps.",
   "steps": [("Brief", "We understand your category, your end customer and your commercial goal."),
@@ -203,7 +202,7 @@ def page(L):
         f'<div class="block-body"><div class="ic">{svg(IC[ic])}</div><h3>{h}</h3><p>{p}</p>'
         f'<ul>{"".join(f"<li>{li}</li>" for li in items)}</ul></div></article>' for k, (ic, h, p, items) in enumerate(t["blocks"]))
     chips = "".join(f'<li class="chip reveal" style="--i:{k}">{svg(IC[ic])}<span>{n}</span></li>' for k, (ic, n) in enumerate(t["cats"]))
-    figs = "".join(f'<div class="fig reveal" style="--i:{k}"><div class="v"{count_attr(v)}>{ph(v)}</div><div class="t">{ph(x)}</div></div>' for k, (v, x) in enumerate(t["figs"]))
+    figs = "".join(f'<div class="fig reveal" style="--i:{k}"><div class="v{' long' if len(v) > 6 else ''}"{count_attr(v)}>{ph(v)}</div><div class="t">{ph(x)}</div></div>' for k, (v, x) in enumerate(t["figs"]))
     steps = "".join(f'<li class="step reveal" style="--i:{i - 1}"><span class="n">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t["steps"], 1))
     team = "".join(f'<article class="person reveal" style="--i:{k}"><div class="avatar" aria-hidden="true">{ini}</div>'
                    f'<div><h3>{n}</h3><p class="role">{r}</p></div><p>{d}</p></article>' for k, (ini, n, r, d) in enumerate(t["team"]))
@@ -211,6 +210,9 @@ def page(L):
     cat_opts = [n for _, n in t["cats"]] + [f["other_cat"]]
     form = f'''
 <form id="contact-form" novalidate data-endpoint="{FORMSPREE}" data-mail="{MAIL}" action="{FORMSPREE}" method="POST">
+  <input type="hidden" name="_subject" value="{'Solicitud de reunión – sitio HGS' if es else 'Meeting request – HGS website'}">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
   <div class="row two">{field("f-name", f["name"], required=True, auto="name")}{field("f-company", f["company"], required=True, auto="organization")}</div>
   <div class="row two">{field("f-email", f["email"], required=True, typ="email", auto="email")}{field("f-phone", f["phone"], typ="tel", auto="tel")}</div>
   <div class="row two">{field("f-country", f["country"], kind="select", required=True, options=t["countries"], ph_choose=f["choose"])}{field("f-cat", f["cat"], kind="select", options=cat_opts, ph_choose=f["choose"])}</div>
@@ -367,7 +369,7 @@ def page(L):
       <div style="display:grid;gap:22px"><img src="{pre}assets/img/logo-hgs-white.svg" alt="HGS – Hardware Global Sourcing" width="155" height="80"><p class="line">{t["foot_line"]}</p></div>
       <div class="meta">
         <p>{t["foot_loc"]}</p>
-        <p>{ph(MAIL)} · LinkedIn: {ph(LINKEDIN)}</p>
+        <p><a href="mailto:{MAIL}">{MAIL}</a></p>
         <p>{lang_sw}</p>
       </div>
     </div>
