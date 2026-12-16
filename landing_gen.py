@@ -6,6 +6,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "landing")
 URL = "https://hgs.cl"
 MAIL = "patricio@hgs.cl"
 FORMSPREE = "https://formsubmit.co/ajax/patricio@hgs.cl"
+CRM = "https://crm.hgs.cl"  # portal de seguimiento de compras para clientes (HGS App)
 
 def ph(s):
     """Envuelve los marcadores [[...]] en un <span class="ph"> para que se vean."""
@@ -47,7 +48,7 @@ T = {
   "desc": "Desarrollamos marcas propias en Asia para cadenas, distribuidores y ferreterías de Latinoamérica: producto, marca, calidad y logística, con equipo en Santiago y Shanghái.",
   "og_locale": "es_CL", "skip": "Saltar al contenido", "menu": "Abrir menú",
   "nav": [("what", "Lo que hacemos"), ("cats", "Categorías"), ("how", "Cómo trabajamos"), ("team", "Equipo")],
-  "book": "Agendar reunión",
+  "book": "Agendar reunión", "client": "Acceso clientes",
   "h1": ["Tu marca propia,", "desarrollada en Asia."],
   "sub": "Ferretería, herrajes y materiales de construcción para cadenas, distribuidores y ferreterías de Latinoamérica. De la idea al contenedor, con equipo en Santiago y en Shanghái.",
   "cta2": "Ver lo que hacemos",
@@ -104,7 +105,7 @@ T = {
   "desc": "We develop private-label brands in Asia for Latin American retail chains, distributors and hardware stores: product, brand, quality and logistics, with teams in Santiago and Shanghai.",
   "og_locale": "en_US", "skip": "Skip to content", "menu": "Open menu",
   "nav": [("what", "What we do"), ("cats", "Categories"), ("how", "How we work"), ("team", "Team")],
-  "book": "Book a meeting",
+  "book": "Book a meeting", "client": "Client access",
   "h1": ["Your private label,", "developed in Asia."],
   "sub": "Hardware, fittings and building materials for retail chains, distributors and hardware stores across Latin America. From idea to container, with teams in Santiago and Shanghai.",
   "cta2": "See what we do",
@@ -158,6 +159,7 @@ T = {
 }
 
 ARROW = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>'
+LOCK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="1.8"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg>'
 BURGER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
 
 def count_attr(v):
@@ -277,6 +279,7 @@ def page(L):
     <nav class="nav-links" aria-label="{"Principal" if es else "Main"}"><div class="pill-group">{navlinks}</div></nav>
     <div class="nav-right">
       {lang_sw}
+      <a class="btn btn-client" href="{CRM}">{LOCK}{t["client"]}</a>
       <a class="btn btn-primary" href="#book">{t["book"]}</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="{t["menu"]}">{BURGER}</button>
     </div>
@@ -284,6 +287,7 @@ def page(L):
 </header>
 <div class="mpanel" id="mpanel" hidden>
   {navlinks}
+  <a class="btn btn-client" href="{CRM}">{LOCK}{t["client"]}</a>
   <a class="btn btn-primary" href="#book">{t["book"]}</a>
 </div>
 
@@ -370,6 +374,7 @@ def page(L):
       <div class="meta">
         <p>{t["foot_loc"]}</p>
         <p><a href="mailto:{MAIL}">{MAIL}</a></p>
+        <p><a class="foot-client" href="{CRM}">{LOCK}{t["client"]}</a></p>
         <p>{lang_sw}</p>
       </div>
     </div>
