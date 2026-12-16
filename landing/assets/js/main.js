@@ -251,4 +251,38 @@
         .then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); });
     });
   }
+  /* ---------- HGS App: video de la app ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.app-player'), function (p) {
+    var v = p.querySelector('video'), b = p.querySelector('.app-play');
+    function full() {
+      p.classList.add('playing');
+      v.loop = false; v.muted = false; v.controls = true;
+      v.src = p.getAttribute('data-full');
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    p.hgsPlay = full;
+    if (b) b.addEventListener('click', full);
+    var teaser = v.getAttribute('data-teaser');
+    if (teaser && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (p.classList.contains('playing')) return;
+          if (e.isIntersecting) {
+            if (!v.getAttribute('src')) v.src = teaser;
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          } else { v.pause(); }
+        });
+      }, { threshold: 0.3 }).observe(v);
+    }
+  });
+  var appDlg = document.getElementById('app-dlg');
+  if (appDlg && appDlg.showModal) {
+    var appDp = appDlg.querySelector('.app-player');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-app-open]'), function (el) {
+      el.addEventListener('click', function (e) { e.preventDefault(); appDlg.showModal(); appDp.hgsPlay(); });
+    });
+    appDlg.querySelector('.app-dlg-x').addEventListener('click', function () { appDlg.close(); });
+    appDlg.addEventListener('click', function (e) { if (e.target === appDlg) appDlg.close(); });
+    appDlg.addEventListener('close', function () { appDlg.querySelector('video').pause(); });
+  }
 })();

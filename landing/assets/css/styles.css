@@ -352,3 +352,58 @@ form { display: grid; gap: 16px; }
   .js.intro .hero h1 .line > span, .js.intro .hero .sub, .js.intro .hero .btn-primary { opacity: 1; transform: none; }
   .scroll-cue::after { animation: none; }
 }
+
+/* ---------- HGS App: video de la app ---------- */
+.app { background: linear-gradient(160deg, #10336A 0%, #0B2550 45%, var(--hgs-deep) 100%); color: #fff; overflow: hidden; }
+.app h2 { color: #fff; }
+.app .eyebrow { color: #5FE0C8; }
+.app .lead { color: rgba(255,255,255,.78); margin-top: 18px; }
+.app-grid { display: grid; gap: 44px; align-items: center; }
+@media (min-width: 1024px) { .app-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
+.app-copy h2 { max-width: 12em; }
+.app-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.app-list li { display: flex; gap: 12px; align-items: flex-start; color: rgba(255,255,255,.9); }
+.app-list svg { flex: 0 0 24px; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: rgba(0,169,144,.22); color: #5FE0C8; }
+.app-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.app-ctas.center { justify-content: center; }
+.app-player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #0B2550;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+.app-player video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.app-player.playing video { object-fit: contain; background: #000; }
+.app-play { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 20px 8px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(14,27,31,.6);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font: 600 .95rem/1 var(--f-text); white-space: nowrap;
+  cursor: pointer; transition: transform .4s var(--ease-out), background-color .3s; }
+.app-play:hover, .app-thumb:hover .app-play { background: rgba(14,27,31,.8); transform: translateX(-50%) scale(1.05); }
+.app-play-ic { width: 40px; height: 40px; border-radius: 50%; background: var(--hgs-green); color: var(--hgs-deep); display: grid; place-items: center; }
+.app-play-ic svg { width: 18px; height: 18px; margin-left: 2px; }
+.app-player.playing .app-play { display: none; }
+@media (max-width: 599px) { .app-play { gap: 10px; padding: 6px 16px 6px 6px; font-size: .88rem; bottom: 6%; } .app-play-ic { width: 32px; height: 32px; } .app-play-ic svg { width: 14px; height: 14px; } }
+/* Propuesta B: banda de cine */
+.app-b .app-head { text-align: center; max-width: 46em; margin: 0 auto clamp(36px, 5vw, 56px); }
+.app-b .app-head .eyebrow { justify-content: center; }
+.app-b .app-head .lead { margin-inline: auto; }
+.app-b .app-media { max-width: 1080px; margin-inline: auto; }
+.app-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin-top: 32px; }
+.app-chips li { align-items: center; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: .92rem; }
+/* Propuesta C: tarjeta ancha en Lo que hacemos + ventana */
+.block-wide { grid-column: 1 / -1; }
+.app-thumb { border: 0; padding: 0; cursor: pointer; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B2550; }
+@media (min-width: 960px) {
+  .block-wide { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .block-wide .app-thumb { aspect-ratio: auto; height: 100%; min-height: 360px; background: linear-gradient(180deg, #091D3E 0%, #0F2B5A 50%, #103971 100%); }
+  .block-wide .app-thumb img { object-fit: contain; }
+}
+.block-wide .app-ctas { margin-top: 26px; }
+.block-wide .btn-client { color: var(--hgs-ink); border-color: rgba(35,31,32,.25); }
+.block-wide .btn-client:hover { background: rgba(35,31,32,.05); border-color: rgba(35,31,32,.45); }
+.app-dlg { padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; overflow: visible; }
+.app-dlg::backdrop { background: rgba(5,12,20,.84); }
+.app-dlg-x { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45);
+  background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+/* Barra para comparar propuestas (solo en las páginas de propuesta) */
+.prop-bar { position: fixed; z-index: 90; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center;
+  padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(14,27,31,.9); color: #fff; font: 600 .85rem var(--f-text);
+  box-shadow: 0 10px 30px rgba(0,0,0,.3); white-space: nowrap; }
+.prop-bar a { color: #fff; text-decoration: none; min-width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px; padding: 0 10px; }
+.prop-bar a[aria-current] { background: var(--hgs-green); color: var(--hgs-deep); }

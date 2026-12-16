@@ -246,8 +246,103 @@ def cat_card(L, k, ic, name, pre):
     return (f'<li class="cat reveal" style="--i:{k}"><div class="cat-media">{imgs}</div>'
             f'<div class="cat-label">{svg(IC[ic])}<span>{name}</span></div></li>')
 
-def page(L):
-    t = T[L]; pre = t["pre"]; es = L == "es"
+
+# ---------- HGS App (video de la app) ----------
+PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>'
+PHONE = '<svg viewBox="0 0 32 32" fill="none" stroke="var(--hgs-green-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="2"/><path d="M9 24h8M13 20v4"/><rect x="21" y="11" width="8" height="15" rx="1.8"/><path d="M24.5 23h1"/></svg>'
+APP = {
+  "es": {"nav": "HGS App", "eb": "HGS App",
+         "a_h": "Tus compras desde China, en un solo lugar.",
+         "a_p": "Cada cliente tiene su propio acceso para seguir sus órdenes sin escribir un correo: en qué etapa va cada PO, cuándo llega y todos sus documentos. En el PC o en el celular.",
+         "b_h": "¿Cuándo llegan las bisagras? Ya no tienes que preguntar.",
+         "b_p": "Con HGS App sigues cada orden en línea: etapa, fecha de llegada y documentos, en el PC o en el celular.",
+         "c_h": "Seguimiento en línea · HGS App",
+         "c_p": "Sigue tus órdenes sin escribir un correo: etapa, llegada, documentos y fichas técnicas, en el PC o en el celular.",
+         "items": ["Etapa y fecha de llegada de cada orden", "PI, factura, packing list, BL y certificado de origen",
+                   "Ficha técnica de cada producto", "Solicitud de productos nuevos"],
+         "play": "Ver video · 1 min", "demo": "Pide una demostración", "close": "Cerrar", "hero": "Ver HGS App · 1 min",
+         "label": "Video de HGS App: seguimiento de compras, etapa de cada orden, documentos y fichas técnicas"},
+  "en": {"nav": "HGS App", "eb": "HGS App",
+         "a_h": "Your purchases from China, in one place.",
+         "a_p": "Every client gets their own login to follow their orders without sending an email: the stage of each PO, its arrival date and all its documents. On a computer or a phone.",
+         "b_h": "When do the hinges arrive? No need to ask anymore.",
+         "b_p": "With HGS App you follow every order online: stage, arrival date and documents, on a computer or a phone.",
+         "c_h": "Online tracking · HGS App",
+         "c_p": "Follow your orders without sending an email: stage, arrival, documents and spec sheets, on a computer or a phone.",
+         "items": ["Stage and arrival date of every order", "PI, invoice, packing list, B/L and certificate of origin",
+                   "Spec sheet for every product", "Requests for new products"],
+         "play": "Watch video · 1 min", "demo": "Request a demo", "close": "Close", "hero": "Watch HGS App · 1 min",
+         "label": "HGS App video: purchase tracking, order stages, documents and spec sheets"},
+}
+
+def app_player(L, pre, teaser=False):
+    a = APP[L]
+    extra = f' muted loop data-teaser="{pre}assets/video/hgs-app-teaser.mp4"' if teaser else ''
+    return (f'<div class="app-player{" is-teaser" if teaser else ""}" data-full="{pre}assets/video/hgs-app.mp4">'
+            f'<video playsinline preload="none" poster="{pre}assets/img/app/hgs-app-poster.jpg" aria-label="{a["label"]}"{extra}></video>'
+            f'<button class="app-play" type="button"><span class="app-play-ic">{PLAY}</span><span>{a["play"]}</span></button></div>')
+
+def app_list(L):
+    return "".join(f"<li>{CHECK}<span>{x}</span></li>" for x in APP[L]["items"])
+
+def app_ctas(L, t, cls=""):
+    a = APP[L]
+    return (f'<div class="app-ctas{cls}"><a class="btn btn-client" href="{CRM}">{LOCK}{t["client"]}</a>'
+            f'<a class="btn btn-primary" href="#book">{a["demo"]} {ARROW}</a></div>')
+
+def app_section_a(L, pre, t):
+    a = APP[L]
+    return f"""
+<section class="section app app-a" id="app" aria-labelledby="app-h">
+  <div class="wrap app-grid">
+    <div class="app-copy reveal"><p class="eyebrow">{a["eb"]}</p><h2 id="app-h">{a["a_h"]}</h2><p class="lead">{a["a_p"]}</p>
+      <ul class="app-list">{app_list(L)}</ul>{app_ctas(L, t)}</div>
+    <div class="app-media reveal" style="--i:1">{app_player(L, pre)}</div>
+  </div>
+</section>
+"""
+
+def app_section_b(L, pre, t):
+    a = APP[L]
+    return f"""
+<section class="section app app-b" id="app" aria-labelledby="app-h">
+  <div class="wrap">
+    <div class="app-head reveal"><p class="eyebrow">{a["eb"]}</p><h2 id="app-h">{a["b_h"]}</h2><p class="lead">{a["b_p"]}</p></div>
+    <div class="app-media reveal">{app_player(L, pre, teaser=True)}</div>
+    <ul class="app-list app-chips reveal">{app_list(L)}</ul>
+    {app_ctas(L, t, " center")}
+  </div>
+</section>
+"""
+
+def app_block_c(L, pre, t):
+    a = APP[L]
+    return (f'<article class="block block-wide reveal">'
+            f'<button class="block-media app-thumb" type="button" data-app-open aria-label="{a["play"]}">'
+            f'<img src="{pre}assets/img/app/hgs-app-poster.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">'
+            f'<span class="app-play"><span class="app-play-ic">{PLAY}</span><span>{a["play"]}</span></span></button>'
+            f'<div class="block-body"><div class="ic">{PHONE}</div><h3>{a["c_h"]}</h3><p>{a["c_p"]}</p>'
+            f'<ul>{"".join(f"<li>{x}</li>" for x in a["items"])}</ul>{app_ctas(L, t)}</div></article>')
+
+def app_dialog(L, pre):
+    a = APP[L]
+    return (f'<dialog class="app-dlg" id="app-dlg" aria-label="HGS App">'
+            f'<button class="app-dlg-x" type="button" aria-label="{a["close"]}">&times;</button>{app_player(L, pre)}</dialog>')
+
+def prop_bar(variant):
+    links = "".join(f'<a href="../{v.lower()}/"{" aria-current=\"page\"" if v == variant else ""}>{v}</a>' for v in "ABC")
+    return f'<nav class="prop-bar" aria-label="Propuestas">Propuesta {links}<a href="../../">Actual</a></nav>'
+
+def page(L, variant=None, pre_override=None):
+    t = dict(T[L])
+    if pre_override is not None:
+        t["pre"] = pre_override; t["other"] = pre_override + ("en/" if L == "es" else "")
+    pre = t["pre"]; es = L == "es"
+    nav = list(t["nav"])
+    if variant == "A": nav.insert(3, ("app", APP[L]["nav"]))
+    if variant == "B": nav.insert(0, ("app", APP[L]["nav"]))
+    t["nav"] = nav
     other_lang = "en" if es else "es"
     lang_sw = (f'<span class="lang" aria-label="{"Idioma" if es else "Language"}">'
                + (f'<span aria-current="true">ES</span><span class="sep">|</span><a href="{t["other"]}" hreflang="en" lang="en">EN</a>' if es
@@ -296,7 +391,7 @@ def page(L):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{t["title"]}</title>
-<meta name="description" content="{t["desc"]}">
+<meta name="description" content="{t["desc"]}">{'\n<meta name="robots" content="noindex">' if variant else ""}
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="es" href="{URL}/">
 <link rel="alternate" hreflang="en" href="{URL}/en/">
@@ -366,7 +461,7 @@ def page(L):
         <p class="sub">{t["sub"]}</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#book">{t["book"]} {ARROW}</a>
-          <a class="btn btn-glass" href="#what">{t["cta2"]}</a>
+          {f'<a class="btn btn-glass" href="#what" data-app-open>{PLAY} {APP[L]["hero"]}</a>' if variant == "C" else f'<a class="btn btn-glass" href="#what">{t["cta2"]}</a>'}
         </div>
       </div>
       <div class="stats-glass" role="list">{cards.replace('<div class="gcard">', '<div class="gcard" role="listitem">')}</div>
@@ -381,11 +476,11 @@ def page(L):
     <p class="lead reveal">{t["prob_p"]}</p>
   </div>
 </section>
-
+{app_section_b(L, pre, t) if variant == "B" else ""}
 <section class="section what" id="what" aria-labelledby="what-h">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">{t["what_eb"]}</p><h2 id="what-h">{t["what_h"]}</h2></div>
-    <div class="grid-2">{blocks}</div>
+    <div class="grid-2">{blocks}{app_block_c(L, pre, t) if variant == "C" else ""}</div>
   </div>
 </section>
 
@@ -406,7 +501,7 @@ def page(L):
     <div class="steps"><span class="track" aria-hidden="true"><i></i></span><ol class="steps-list">{steps}</ol></div>
   </div>
 </section>
-
+{app_section_a(L, pre, t) if variant == "A" else ""}
 <section class="section team" id="team" aria-labelledby="team-h">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">{t["team_eb"]}</p><h2 id="team-h">{t["team_h"]}</h2></div>
@@ -441,6 +536,7 @@ def page(L):
     <div class="bottom"><span>© 2026 HGS – Hardware Global Sourcing</span></div>
   </div>
 </footer>
+{app_dialog(L, pre) if variant == "C" else ""}{prop_bar(variant) if variant else ""}
 <script src="{pre}assets/js/main.js" defer></script>
 </body>
 </html>
@@ -450,6 +546,11 @@ for L in ("es", "en"):
     path = os.path.join(OUT, "index.html" if L == "es" else "en/index.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(page(L))
+for v in "ABC":
+    d = os.path.join(OUT, "propuesta-video", v.lower())
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(page("es", variant=v, pre_override="../../"))
 with open(os.path.join(OUT, "robots.txt"), "w") as fh:
     fh.write(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
 with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
