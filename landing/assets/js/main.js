@@ -21,6 +21,45 @@
     }
   }
 
+  /* ---------- video corto de "Lo que hacemos": se carga y corre sólo cuando se ve ---------- */
+  var clips = document.querySelectorAll('.block-media video[data-src]');
+  if (clips.length && !reduce && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; v.load(); }
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (v.src) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px', threshold: 0.01 });
+    clips.forEach(function (v) { vo.observe(v); });
+  }
+
+  /* ---------- categorías: las fotos se alternan solas mientras se ven ---------- */
+  var catBoxes = document.querySelectorAll('.cat-media');
+  if (!reduce && 'IntersectionObserver' in window) {
+    catBoxes.forEach(function (box, i) {
+      var imgs = box.querySelectorAll('img');
+      if (imgs.length < 2) return;
+      var k = 0, timer = null, wait = null;
+      function next() {
+        imgs[k].classList.remove('on');
+        k = (k + 1) % imgs.length;
+        imgs[k].classList.add('on');
+      }
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) {
+          if (!timer && !wait) wait = setTimeout(function () { wait = null; next(); timer = setInterval(next, 3800); }, 1200 + (i % 3) * 700);
+        } else {
+          clearTimeout(wait); wait = null; clearInterval(timer); timer = null;
+        }
+      }, { threshold: 0.35 }).observe(box);
+    });
+  }
+
   /* ---------- navbar: sólida al salir del hero ---------- */
   var nav = document.querySelector('.nav');
   var hero = document.querySelector('.hero');
@@ -123,7 +162,7 @@
   var desktop = window.matchMedia('(min-width: 1024px)');
   var media = document.querySelector('.hero-media');
   var ticking = false;
-  var pics = Array.prototype.slice.call(document.querySelectorAll('.block-media img'));
+  var pics = Array.prototype.slice.call(document.querySelectorAll('.block-media img, .block-media video'));
   function onScroll() {
     ticking = false;
     var vh = window.innerHeight;

@@ -70,7 +70,7 @@ T = {
   "cats_eb": "Categorías", "cats_h": "Especialistas en ferretería y construcción.",
   "cats_p": "No hacemos de todo. Hacemos esto, y lo conocemos a fondo.",
   "cats": [("lock", "Cerraduras y herrajes"), ("slide", "Herrajes para muebles (correderas y bisagras)"), ("handle", "Manillas y tiradores"),
-           ("ladder", "Escalas"), ("roof", "Techumbre y revestimientos"), ("membrane", "Membranas"), ("wire", "Alambres y mallas"),
+           ("ladder", "Escalas"), ("roof", "Techumbre y revestimientos"), ("wire", "Alambres y mallas"),
            ("screw", "Fijaciones"), ("wheel", "Ruedas"), ("bag", "Sacos y embalajes")],
   "figs": [("20+", "Años de experiencia del equipo"), ("Decenas", "De fábricas aprobadas"),
            ("Santiago · Shanghái", "Equipo en ambos extremos")],
@@ -127,7 +127,7 @@ T = {
   "cats_eb": "Categories", "cats_h": "Specialists in hardware and construction.",
   "cats_p": "We don't do everything. We do this, and we know it in depth.",
   "cats": [("lock", "Locks and hardware"), ("slide", "Furniture fittings (drawer slides and hinges)"), ("handle", "Handles and pulls"),
-           ("ladder", "Ladders"), ("roof", "Roofing and siding"), ("membrane", "Membranes"), ("wire", "Wire and mesh"),
+           ("ladder", "Ladders"), ("roof", "Roofing and siding"), ("wire", "Wire and mesh"),
            ("screw", "Fixings"), ("wheel", "Wheels"), ("bag", "Bags and packaging")],
   "figs": [("20+", "Years of team experience"), ("Dozens", "Of approved factories"),
            ("Santiago · Shanghai", "A team at both ends")],
@@ -183,11 +183,66 @@ def field(fid, label, kind="input", required=False, typ="text", options=None, au
     err = f'<p class="err" id="{fid}-err" role="alert"></p>' if required else ""
     return f'<div class="field"><label for="{fid}">{label}{star}</label>{ctl}{err}</div>'
 
-BLOCK_IMG = ["marcas-propias", "desarrollo-productos", "calidad", "logistica"]
+BLOCK_IMG = ["foto-marcas-propias", "foto-desarrollo-productos", "foto-calidad", "foto-logistica"]
+BLOCK_VID = [None, None, None, "logistica"]  # video corto en bucle; la foto queda como portada
 BLOCK_ALT = {
-  "es": ["Dibujo en pizarra: boceto de una caja que se convierte en el empaque terminado de una marca propia", "Dibujo en pizarra: plano de una bisagra con medidas, una idea y una fábrica", "Dibujo en pizarra: engranaje y tuerca bajo una lupa, con pie de metro y lista de control", "Dibujo en pizarra: buque con contenedores, ruta sobre el globo y documento timbrado"],
-  "en": ["Chalkboard drawing: a box sketch turning into finished private-label packaging", "Chalkboard drawing: a hinge blueprint with dimensions, an idea and a factory", "Chalkboard drawing: a gear and nut under a magnifying glass, with a caliper and checklist", "Chalkboard drawing: a container ship, a route over the globe and a stamped document"],
+  "es": ["Equipo revisando empaques de una marca propia: blíster, caja de venta, exhibidor, dispensador y caja máster junto a los productos",
+         "Mesa redonda vista desde arriba: equipo dibujando bocetos de productos con medidas, reglas, lápices y computadores",
+         "Inspector midiendo tiradores con pie de metro junto a cajas máster abiertas con sus marcas de embarque y pallets listos",
+         "Documentos de exportación, camión, puerto y buque portacontenedores"],
+  "en": ["Team reviewing private-label packaging: blister, retail box, display, dispenser and master carton next to the products",
+         "Round table seen from above: a team sketching products with dimensions, rulers, pencils and laptops",
+         "Inspector measuring cabinet pulls with a caliper next to opened master cartons with shipping marks and ready pallets",
+         "Export documents, truck, port and container ship"],
 }
+
+# Fotos de cada categoría (se alternan solas). Archivo en assets/img/categorias/<nombre>.webp, 800x600.
+CAT_IMG = {
+  "lock": [("lock-1", "Cerradura de pomo de acero inoxidable con llave", "Stainless steel knob lock with key"),
+           ("lock-2", "Pomo de acero inoxidable instalado en una puerta", "Stainless steel knob installed on a door"),
+           ("lock-3", "Cerradura de manilla de acero inoxidable", "Stainless steel lever lock")],
+  "slide": [("slide-1", "Bisagra, correderas y tiradores para muebles", "Hinge, drawer slides and pulls"),
+            ("slide-2", "Bisagra cazoleta", "Concealed cabinet hinge"),
+            ("slide-3", "Correderas telescópicas sobre sus cajas", "Ball-bearing drawer slides on their cartons"),
+            ("slide-4", "Correderas de rodillo", "Roller drawer slides")],
+  "handle": [("handle-1", "Tiradores negros en un mueble de cocina", "Black pulls on a kitchen cabinet"),
+             ("handle-2", "Manilla de acero en una puerta", "Steel lever handle on a door"),
+             ("handle-3", "Tiradores embutidos de acero", "Recessed steel pulls"),
+             ("handle-4", "Tirador negro en un cajón blanco", "Black pull on a white drawer")],
+  "ladder": [("ladder-1", "Escala tijera, escala multipropósito y piso de dos peldaños", "Step ladder, multi-purpose ladder and two-step stool")],
+  "roof": [("roof-1", "Casa con revestimiento metálico gris grafito", "House clad in graphite grey metal siding"),
+           ("roof-2", "Casa con revestimiento metálico color madera", "House clad in wood-look metal siding"),
+           ("roof-3", "Cabaña con revestimiento y techo metálico", "Cabin with metal siding and roof"),
+           ("roof-4", "Instalación de paneles de revestimiento", "Installing siding panels")],
+  "wire": [("wire-1", "Rollos de malla hexagonal galvanizada", "Galvanized hexagonal wire mesh rolls"),
+           ("wire-2", "Rollos de alambre de púas galvanizado", "Galvanized barbed wire coils"),
+           ("wire-3", "Alambre de púas", "Barbed wire"),
+           ("wire-4", "Rollos de alambre", "Wire coils")],
+  "screw": [("screw-1", "Tornillos para volcanita, lenteja y aglomerado", "Drywall, wafer-head and chipboard screws")],
+  "wheel": [("wheel-1", "Ruedas de carretilla con llanta roja y azul", "Wheelbarrow wheels with red and blue rims"),
+            ("wheel-2", "Carretilla de construcción exhibida en una ferretería", "Construction wheelbarrow on display in a hardware store"),
+            ("wheel-3", "Carretilla de construcción", "Construction wheelbarrow"),
+            ("wheel-4", "Plataforma de arrastre con ruedas", "Furniture dolly with castors")],
+  "bag": [("bag-1", "Sacos de escombros de colores, impresos y sin impresión", "Colored debris bags, printed and plain"),
+          ("bag-2", "Saco de escombros en obra", "Debris bag on a job site"),
+          ("bag-3", "Sacos de escombros doblados y llenos", "Folded and filled debris bags")],
+}
+
+def block_media(L, pre, k):
+    img = f"{pre}assets/img/servicios/{BLOCK_IMG[k]}.webp"; alt = BLOCK_ALT[L][k]
+    if BLOCK_VID[k]:
+        return (f'<figure class="block-media"><video muted loop playsinline preload="none" role="img" aria-label="{alt}" '
+                f'poster="{img}" data-src="{pre}assets/video/{BLOCK_VID[k]}.mp4"></video></figure>')
+    return (f'<figure class="block-media"><img src="{img}" alt="{alt}" width="1280" height="800" '
+            f'loading="lazy" decoding="async"></figure>')
+
+def cat_card(L, k, ic, name, pre):
+    pics = CAT_IMG.get(ic, [])
+    on = ' class="on"'
+    imgs = "".join(f'<img src="{pre}assets/img/categorias/{f}.webp" alt="{es if L == "es" else en}" width="800" height="600" '
+                   f'loading="lazy" decoding="async"{on if j == 0 else ""}>' for j, (f, es, en) in enumerate(pics))
+    return (f'<li class="cat reveal" style="--i:{k}"><div class="cat-media">{imgs}</div>'
+            f'<div class="cat-label">{svg(IC[ic])}<span>{name}</span></div></li>')
 
 def page(L):
     t = T[L]; pre = t["pre"]; es = L == "es"
@@ -200,10 +255,10 @@ def page(L):
     cards = "".join(f'<div class="gcard"><div class="v">{ph(v)}</div><div class="t">{ph(x)}</div></div>' for v, x in t["cards"])
     blocks = "".join(
         f'<article class="block reveal" style="--i:{k % 2}">'
-        f'<figure class="block-media"><img src="{pre}assets/img/servicios/{BLOCK_IMG[k]}.webp" alt="{BLOCK_ALT[L][k]}" width="1280" height="800" loading="lazy" decoding="async"></figure>'
+        f'{block_media(L, pre, k)}'
         f'<div class="block-body"><div class="ic">{svg(IC[ic])}</div><h3>{h}</h3><p>{p}</p>'
         f'<ul>{"".join(f"<li>{li}</li>" for li in items)}</ul></div></article>' for k, (ic, h, p, items) in enumerate(t["blocks"]))
-    chips = "".join(f'<li class="chip reveal" style="--i:{k}">{svg(IC[ic])}<span>{n}</span></li>' for k, (ic, n) in enumerate(t["cats"]))
+    chips = "".join(cat_card(L, k, ic, n, pre) for k, (ic, n) in enumerate(t["cats"]))
     figs = "".join(f'<div class="fig reveal" style="--i:{k}"><div class="v{' long' if len(v) > 6 else ''}"{count_attr(v)}>{ph(v)}</div><div class="t">{ph(x)}</div></div>' for k, (v, x) in enumerate(t["figs"]))
     steps = "".join(f'<li class="step reveal" style="--i:{i - 1}"><span class="n">{i}</span><h3>{h}</h3><p>{p}</p></li>' for i, (h, p) in enumerate(t["steps"], 1))
     team = "".join(f'<article class="person reveal" style="--i:{k}"><div class="avatar" aria-hidden="true">{ini}</div>'
@@ -335,7 +390,7 @@ def page(L):
 <section class="section cats" id="cats" aria-labelledby="cats-h">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">{t["cats_eb"]}</p><h2 id="cats-h">{t["cats_h"]}</h2><p class="lead" style="margin-top:18px">{t["cats_p"]}</p></div>
-    <ul class="chips" style="list-style:none;margin:0;padding:0">{chips}</ul>
+    <ul class="cat-grid">{chips}</ul>
   </div>
 </section>
 

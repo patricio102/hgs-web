@@ -200,8 +200,8 @@ p { margin: 0; }
 .block { border: 1px solid var(--hgs-mist); border-radius: var(--r-lg); background: var(--hgs-paper); overflow: hidden; display: flex; flex-direction: column; }
 .block-body { padding: clamp(28px, 4vw, 44px); }
 .block-media { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #23382f; }
-.block-media img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.2s var(--ease-out); will-change: transform; }
-@media (hover: hover) { .block:hover .block-media img { transform: scale(1.13); } }
+.block-media img, .block-media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.2s var(--ease-out); will-change: transform; }
+@media (hover: hover) { .block:hover .block-media img, .block:hover .block-media video { transform: scale(1.13); } }
 .block .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #fff; border: 1px solid var(--hgs-mist); margin-bottom: 26px; }
 .block .ic svg { width: 28px; height: 28px; }
 .block p { color: var(--hgs-muted); margin-top: 12px; }
@@ -210,9 +210,17 @@ p { margin: 0; }
 .block li::before { content: ""; flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--hgs-green); transform: translateY(-2px); }
 
 /* ---------- categorías ---------- */
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 20px 10px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--hgs-mist); font-weight: 500; font-size: .97rem; }
-.chip svg { width: 30px; height: 30px; flex: 0 0 30px; padding: 5px; border-radius: 50%; background: var(--hgs-paper); }
+.cat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.cat { display: flex; flex-direction: column; border: 1px solid var(--hgs-mist); border-radius: var(--r-md); background: #fff; overflow: hidden; }
+.cat-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+.cat-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s var(--ease-soft), transform 6s linear; transform: scale(1.001); }
+.cat-media img.on { opacity: 1; transform: scale(1.05); }
+.cat-label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--hgs-mist); font-weight: 500; font-size: .92rem; line-height: 1.3; flex: 1; }
+.cat-label svg { width: 28px; height: 28px; flex: 0 0 28px; padding: 5px; border-radius: 50%; background: var(--hgs-paper); }
+@media (min-width: 768px) { .cat-label { gap: 12px; padding: 16px 18px; font-size: .97rem; } .cat-label svg { width: 32px; height: 32px; flex-basis: 32px; } }
+/* En celular (2 columnas) la última tarjeta impar ocupa el ancho completo. */
+@media (max-width: 767px) { .cat:last-child:nth-child(odd) { grid-column: 1 / -1; } .cat:last-child:nth-child(odd) .cat-media { aspect-ratio: 16 / 9; } }
 
 /* ---------- cifras ---------- */
 .figures { padding-block: clamp(56px, 8vw, 96px); border-block: 1px solid var(--hgs-mist); background: #fff; }
@@ -303,9 +311,9 @@ form { display: grid; gap: 16px; }
 .js .reveal.in { opacity: 1; transform: none; }
 /* Lo que hacemos: la foto se descubre de abajo hacia arriba y se acerca despacio; luego el texto entra línea a línea. */
 .js .block.reveal .block-media { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms + 150ms); }
-.js .block.reveal .block-media img { transform: scale(1.25); transition: transform 2.4s var(--ease-out); transition-delay: inherit; }
+.js .block.reveal .block-media img, .js .block.reveal .block-media video { transform: scale(1.25); transition: transform 2.4s var(--ease-out); transition-delay: inherit; }
 .js .block.reveal.in .block-media { clip-path: inset(0 0 0 0); }
-.js .block.reveal.in .block-media img { transform: scale(1.08); }
+.js .block.reveal.in .block-media img, .js .block.reveal.in .block-media video { transform: scale(1.08); }
 .js .block.reveal .block-body > *, .js .block.reveal li { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease-soft), transform 1s var(--ease-out); }
 .js .block.reveal.in .block-body > *, .js .block.reveal.in li { opacity: 1; transform: none; }
 .js .block.reveal.in .ic { transition-delay: calc(var(--i, 0) * 120ms + 550ms); }
@@ -317,11 +325,11 @@ form { display: grid; gap: 16px; }
 .js .block.reveal.in li:nth-child(3) { transition-delay: calc(var(--i, 0) * 120ms + 1060ms); }
 .js .block.reveal.in li:nth-child(4) { transition-delay: calc(var(--i, 0) * 120ms + 1140ms); }
 /* Una vez visible, la foto vuelve a responder rápido al mouse. */
-.js .block.reveal.done .block-media img { transition: transform 1.2s var(--ease-out); transition-delay: 0s; }
-@media (hover: hover) { .js .block.reveal.done:hover .block-media img { transform: scale(1.13); } }
-.js .chip.reveal { transform: translateY(16px) scale(.97); }
-.js .chip.reveal.in { transform: none; }
-.js .chip.reveal { transition-delay: calc(var(--i, 0) * 70ms); }
+.js .block.reveal.done .block-media img, .js .block.reveal.done .block-media video { transition: transform 1.2s var(--ease-out); transition-delay: 0s; }
+@media (hover: hover) { .js .block.reveal.done:hover .block-media img, .js .block.reveal.done:hover .block-media video { transform: scale(1.13); } }
+.js .cat.reveal { transform: translateY(18px); }
+.js .cat.reveal.in { transform: none; }
+.js .cat.reveal { transition-delay: calc(var(--i, 0) * 60ms); }
 /* Las superficies de vidrio se revelan con clip-path (nunca opacity/transform). */
 .js.intro .pill-group, .js.intro .gcard, .js.intro .btn-glass { clip-path: inset(0 100% 0 0 round 999px); }
 .js.intro .gcard { clip-path: inset(0 100% 0 0 round 16px); }
@@ -330,7 +338,8 @@ form { display: grid; gap: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .block.reveal .block-body > *, .js .block.reveal li { opacity: 1; transform: none; transition: none; }
   .js .block.reveal .block-media { clip-path: none; transition: none; }
-  .js .block.reveal .block-media img { transform: scale(1.08); transition: none; translate: none !important; }
+  .js .block.reveal .block-media img, .js .block.reveal .block-media video { transform: scale(1.08); transition: none; translate: none !important; }
+  .cat-media img { transition: none; transform: none; }
   .js.intro .pill-group, .js.intro .gcard, .js.intro .btn-glass { clip-path: none; }
   .js.intro .hero h1 .line > span, .js.intro .hero .sub, .js.intro .hero .btn-primary { opacity: 1; transform: none; }
   .scroll-cue::after { animation: none; }
