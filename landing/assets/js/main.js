@@ -260,7 +260,6 @@
       v.src = p.getAttribute('data-full');
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
     }
-    p.hgsPlay = full;
     if (b) b.addEventListener('click', full);
     var teaser = v.getAttribute('data-teaser');
     if (teaser && !reduce && 'IntersectionObserver' in window) {
@@ -275,14 +274,4 @@
       }, { threshold: 0.3 }).observe(v);
     }
   });
-  var appDlg = document.getElementById('app-dlg');
-  if (appDlg && appDlg.showModal) {
-    var appDp = appDlg.querySelector('.app-player');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-app-open]'), function (el) {
-      el.addEventListener('click', function (e) { e.preventDefault(); appDlg.showModal(); appDp.hgsPlay(); });
-    });
-    appDlg.querySelector('.app-dlg-x').addEventListener('click', function () { appDlg.close(); });
-    appDlg.addEventListener('click', function (e) { if (e.target === appDlg) appDlg.close(); });
-    appDlg.addEventListener('close', function () { appDlg.querySelector('video').pause(); });
-  }
 })();
