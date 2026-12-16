@@ -83,10 +83,11 @@ T = {
             ("Producción y calidad", "Seguimos la producción e inspeccionamos antes del embarque."),
             ("Embarque", "Coordinamos documentos y despacho FOB desde China.")],
   "team_eb": "Equipo", "team_h": "Más de 20 años de experiencia, en ambos lados del Pacífico.",
-  "team": [("PC", "Patricio Campos", "Comercial y desarrollo de producto · Santiago, Chile",
-            "Clientes, productos, especificaciones y oportunidades de mercado. Trayectoria en compras internacionales y desarrollo de producto para el retail de ferretería y mejoramiento del hogar."),
-           ("P", "Phoebe", "Operación en China · Shanghái",
-            "Cerca de 20 años en la industria de ferretería y herrajes en China. Coordinación con fábricas, inspecciones, logística y documentación de exportación.")],
+  "team": [("PC", "Patricio Campos", "Fundador · Santiago, Chile",
+            "Fundó HGS en 2017. Antes fue Import Merchant corporativo en Sodimac y Product Manager en Imperial, con trayectoria en compras internacionales y desarrollo de producto para el retail de ferretería y mejoramiento del hogar."),
+           ("P", "Phoebe", "Cofundadora · Shanghái, China",
+            "Cerca de 20 años de trayectoria en la industria de ferretería y herrajes en China, con experiencia en desarrollo de proveedores, control de calidad y comercio exterior.")],
+  "team_photo_alt": "Patricio Campos y Phoebe, fundadores de HGS, en China",
   "form_eb": "Conversemos", "form_h": "Agenda una reunión.",
   "form_p": "Cuéntanos qué categoría quieres desarrollar y te contactamos para coordinar.",
   "f": {"name": "Nombre", "company": "Empresa", "email": "Correo", "phone": "Teléfono", "country": "País",
@@ -140,10 +141,11 @@ T = {
             ("Production and quality", "We follow production and inspect before shipment."),
             ("Shipment", "We coordinate documents and FOB dispatch from China.")],
   "team_eb": "Team", "team_h": "Over 20 years of experience, on both sides of the Pacific.",
-  "team": [("PC", "Patricio Campos", "Sales and product development · Santiago, Chile",
-            "Clients, products, specifications and market opportunities. Background in international purchasing and product development for hardware and home-improvement retail."),
-           ("P", "Phoebe", "China operations · Shanghai",
-            "Nearly 20 years in China's hardware and fittings industry. Factory coordination, inspections, logistics and export documentation.")],
+  "team": [("PC", "Patricio Campos", "Founder · Santiago, Chile",
+            "Founded HGS in 2017. Previously Corporate Import Merchant at Sodimac and Product Manager at Imperial, with a background in international sourcing and product development for hardware and home-improvement retail."),
+           ("P", "Phoebe", "Co-founder · Shanghai, China",
+            "Nearly 20 years in China's hardware and fittings industry, with experience in supplier development, quality control and international trade.")],
+  "team_photo_alt": "Patricio Campos and Phoebe, HGS founders, in China",
   "form_eb": "Let's talk", "form_h": "Book a meeting.",
   "form_p": "Tell us which category you want to develop and we'll get in touch to schedule.",
   "f": {"name": "Name", "company": "Company", "email": "Email", "phone": "Phone", "country": "Country",
@@ -198,9 +200,9 @@ BLOCK_ALT = {
 
 # Fotos de cada categoría (se alternan solas). Archivo en assets/img/categorias/<nombre>.webp, 800x600.
 CAT_IMG = {
-  "lock": [("lock-1", "Cerradura de pomo de acero inoxidable con llave", "Stainless steel knob lock with key"),
+  "lock": [("lock-1", "Cerradura de pomo de acero inoxidable para baño", "Stainless steel privacy knob lock"),
            ("lock-2", "Pomo de acero inoxidable instalado en una puerta", "Stainless steel knob installed on a door"),
-           ("lock-3", "Cerradura de manilla de acero inoxidable", "Stainless steel lever lock")],
+           ("lock-3", "Cerradura de manilla tubular de acero inoxidable", "Stainless steel tubular lever lock")],
   "slide": [("slide-1", "Bisagra, correderas y tiradores para muebles", "Hinge, drawer slides and pulls"),
             ("slide-2", "Bisagra cazoleta", "Concealed cabinet hinge"),
             ("slide-3", "Correderas telescópicas sobre sus cajas", "Ball-bearing drawer slides on their cartons"),
@@ -219,9 +221,9 @@ CAT_IMG = {
            ("wire-3", "Alambre de púas", "Barbed wire"),
            ("wire-4", "Rollos de alambre", "Wire coils")],
   "screw": [("screw-1", "Tornillos para volcanita, lenteja y aglomerado", "Drywall, wafer-head and chipboard screws")],
-  "wheel": [("wheel-1", "Ruedas de carretilla con llanta roja y azul", "Wheelbarrow wheels with red and blue rims"),
-            ("wheel-2", "Carretilla de construcción exhibida en una ferretería", "Construction wheelbarrow on display in a hardware store"),
-            ("wheel-3", "Carretilla de construcción", "Construction wheelbarrow"),
+  "wheel": [("wheel-1", "Rueda neumática de carretilla 3,50 x 8 con llanta roja", "3.50-8 pneumatic wheelbarrow wheel with red rim"),
+            ("wheel-2", "Carretilla de 60 litros con tolva verde", "60-liter wheelbarrow with green tray"),
+            ("wheel-3", "Ruedas de carretilla con llanta roja y azul", "Wheelbarrow wheels with red and blue rims"),
             ("wheel-4", "Plataforma de arrastre con ruedas", "Furniture dolly with castors")],
   "bag": [("bag-1", "Sacos de escombros de colores, impresos y sin impresión", "Colored debris bags, printed and plain"),
           ("bag-2", "Saco de escombros en obra", "Debris bag on a job site"),
@@ -408,7 +410,10 @@ def page(L):
 <section class="section team" id="team" aria-labelledby="team-h">
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow">{t["team_eb"]}</p><h2 id="team-h">{t["team_h"]}</h2></div>
-    <div class="team-grid">{team}</div>
+    <div class="team-wrap">
+      <figure class="team-photo reveal"><img src="{pre}assets/img/equipo/patricio-phoebe.webp" alt="{t["team_photo_alt"]}" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <div class="team-grid">{team}</div>
+    </div>
   </div>
 </section>
 
