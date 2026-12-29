@@ -6,7 +6,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "landing")
 URL = "https://hgs.cl"
 MAIL = "patricio@hgs.cl"
 FORMSPREE = "https://formsubmit.co/ajax/patricio@hgs.cl"
-CRM = "https://crm.hgs.cl"  # portal de seguimiento de compras para clientes (HGS App)
+CRM = "https://portal.hgs.cl"  # Portal de clientes (crm.hgs.cl es solo interno)
 
 def ph(s):
     """Envuelve los marcadores [[...]] en un <span class="ph"> para que se vean."""
