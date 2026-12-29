@@ -212,7 +212,9 @@ CAT_IMG = {
              ("handle-3", "Tiradores embutidos de acero", "Recessed steel pulls"),
              ("handle-4", "Tirador negro en un cajón blanco", "Black pull on a white drawer")],
   "ladder": [("ladder-1", "Escala tijera, escala multipropósito y piso de dos peldaños", "Step ladder, multi-purpose ladder and two-step stool")],
-  "roof": [("roof-3", "Cabaña con revestimiento y techo metálico", "Cabin with metal siding and roof"),
+  "roof": [("roof-costa-grafito", "Casa en la costa con revestimiento metálico gris grafito", "Coastal house clad in graphite grey metal siding"),
+           ("roof-costa-cedro", "Casa en la costa con revestimiento metálico color cedro", "Coastal house clad in cedar-look metal siding"),
+           ("roof-3", "Cabaña con revestimiento y techo metálico", "Cabin with metal siding and roof"),
            ("roof-4", "Instalación de paneles de revestimiento", "Installing siding panels")],
   "wire": [("wire-1", "Rollos de malla hexagonal galvanizada", "Galvanized hexagonal wire mesh rolls"),
            ("wire-2", "Rollos de alambre de púas galvanizado", "Galvanized barbed wire coils"),
@@ -390,7 +392,8 @@ def page(L):
   <div class="hero-media" aria-hidden="true">
     <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
       poster="{pre}assets/img/hgs-hero-poster.jpg"
-      data-src-large="{pre}assets/video/hgs-hero.mp4" data-src-small="{pre}assets/video/hgs-hero-movil.mp4"
+      data-src-large="{pre}assets/video/hgs-hero-v2.mp4" data-src-small="{pre}assets/video/hgs-hero-movil-v2.mp4"
+      data-av1-large="{pre}assets/video/hgs-hero-v2-av1.mp4" data-av1-small="{pre}assets/video/hgs-hero-movil-v2-av1.mp4"
       data-poster-small="{pre}assets/img/hgs-hero-poster-movil.jpg">
       <noscript></noscript>
     </video>

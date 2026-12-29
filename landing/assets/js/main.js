@@ -14,10 +14,30 @@
     if (reduce) {
       video.removeAttribute('autoplay');
     } else if (src) {
-      video.src = src;
-      video.load();
-      var pr = video.play();
-      if (pr && pr.catch) pr.catch(function () {});
+      /* AV1 (más nítido con menos peso) si el equipo lo reproduce fluido; si no, H.264, que corre en todos */
+      var av1 = small ? video.dataset.av1Small : video.dataset.av1Large;
+      var start = function (url) {
+        video.src = url;
+        video.load();
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      };
+      if (av1 && navigator.mediaCapabilities && navigator.mediaCapabilities.decodingInfo) {
+        navigator.mediaCapabilities.decodingInfo({
+          type: 'file',
+          video: {
+            contentType: 'video/mp4; codecs="av01.0.12M.10"',
+            width: small ? 1080 : 2560, height: small ? 1920 : 1440,
+            bitrate: 8000000, framerate: 25
+          }
+        }).then(function (i) {
+          var ok = i.supported && i.smooth;
+          if (ok) video.addEventListener('error', function () { start(src); }, { once: true });
+          start(ok ? av1 : src);
+        }, function () { start(src); });
+      } else {
+        start(src);
+      }
     }
   }
 
